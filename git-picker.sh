@@ -9,7 +9,7 @@ plan() {
   printf '%s\t%s\n' "$1" "$2"
 }
 
-key=$(printf "[g] lazygit\n[b] gitbutler (but tui)\n[z] lazygit + but tui + shell\n[j] jj\n[c] Code Review (tuicr)\n[h] hunk diff\n[m] Mergetool (ec)\n[p] prdash\n[d] gitdash" | fzf --prompt="Git > " --height=90% --reverse --border --header="Press key to execute" --expect=g --expect=b --expect=z --expect=j --expect=c --expect=h --expect=m --expect=p --expect=d)
+key=$(printf "[g] lazygit\n[b] gitbutler (but tui)\n[z] lazygit + but tui + shell\n[j] jj\n[c] Code Review (tuicr)\n[h] hunk diff\n[m] Mergetool (ec)\n[p] prdash\n[d] gitdash\n[r] review" | fzf --prompt="Git > " --height=90% --reverse --border --header="Press key to execute" --expect=g --expect=b --expect=z --expect=j --expect=c --expect=h --expect=m --expect=p --expect=d --expect=r)
 
 pressed=$(echo "$key" | head -1)
 selected=$(echo "$key" | tail -1)
@@ -27,6 +27,7 @@ h) plan overlay "hunk diff" ;;
 m) plan overlay ec ;;
 p) plan overlay prdash ;;
 d) plan overlay gitdash ;;
+r) plan overlay review ;;
 *)
   case "$selected" in
   *"lazygit + but tui + shell"*) plan 'multi:VC overlay' 'lazygit|but tui@50:right|-@40:down' ;;
@@ -38,6 +39,7 @@ d) plan overlay gitdash ;;
   *ec*) plan overlay ec ;;
   *prdash) plan overlay prdash ;;
   *gitdash) plan overlay gitdash ;;
+  *review) plan overlay review ;;
   esac
   ;;
 esac
